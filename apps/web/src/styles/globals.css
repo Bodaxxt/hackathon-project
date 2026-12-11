@@ -1,0 +1,14 @@
+@import "@swdias/design-tokens/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-ibm-plex-arabic), var(--font-inter), sans-serif;
+  }
+}

@@ -1,0 +1,27 @@
+/* Auto-generated from tokens.json — do not edit manually. */
+:root {
+  --color-soil: #5C4033;
+  --color-wheat: #D4A574;
+  --color-olive: #6B7F3A;
+  --color-sky: #A8C5DA;
+  --color-cream: #F5F1E8;
+  --color-ink: #1F1B16;
+  --color-muted: #8A7E70;
+  --color-danger: #B5443B;
+  --color-success: #4F7A3E;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}

@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: swdias-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: swdias-redis
+          property: connectionString
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OWM_API_KEY
+        sync: false
+
+  - type: worker
+    name: swdias-worker
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: celery -A src.worker.celery_app worker -l info -c 4
+    plan: starter
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: swdias-redis
+          property: connectionString
+      - key: OWM_API_KEY
+        sync: false
+
+  - type: web
+    name: swdias-web
+    runtime: docker
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+
+  - type: redis
+    name: swdias-redis
+    plan: starter
+    ipAllowList: []

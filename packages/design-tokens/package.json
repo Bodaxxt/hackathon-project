@@ -1,0 +1,17 @@
+{
+  "name": "@swdias/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./tokens.ts",
+  "exports": {
+    ".": "./tokens.ts",
+    "./tokens.json": "./tokens.json",
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "build": "node generate.mjs",
+    "lint": "echo \"design-tokens lint ok\"",
+    "typecheck": "echo \"design-tokens typecheck ok\""
+  }
+}

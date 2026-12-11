@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+.next/
+node_modules/
+apps/web/next-env.d.ts
+packages/design-tokens/tokens.json

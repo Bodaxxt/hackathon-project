@@ -1,0 +1,56 @@
+name: CI — Web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "pnpm-workspace.yaml"
+      - "turbo.json"
+      - ".github/workflows/ci-web.yml"
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "pnpm-workspace.yaml"
+      - "turbo.json"
+      - ".github/workflows/ci-web.yml"
+
+jobs:
+  lint-typecheck-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Lint web
+        run: pnpm --filter @swdias/web lint
+
+      - name: Typecheck web
+        run: pnpm --filter @swdias/web typecheck
+
+      - name: Build web
+        run: pnpm --filter @swdias/web build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @swdias/web exec playwright install chromium --with-deps
+
+      - name: Run Playwright E2E
+        run: pnpm --filter @swdias/web test:e2e
